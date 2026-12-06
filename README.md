@@ -1,198 +1,296 @@
-# 🏪 BarrioStock – Plataforma Inteligente para Almacenes de Barrio
+<div align="center">
 
-[![Database - Oracle 23c Free](https://img.shields.io/badge/Database-Oracle_23c_Free-red.svg)](https://www.oracle.com/database/free/)
-[![Backend - FastAPI](https://img.shields.io/badge/Backend-FastAPI_Python_3.11-009688.svg)](https://fastapi.tiangolo.com/)
-[![Frontend - React](https://img.shields.io/badge/Frontend-React_18_%2B_Vite-61DAFB.svg)](https://react.dev/)
-[![UI - TailwindCSS](https://img.shields.io/badge/UI-TailwindCSS-38B2AC.svg)](https://tailwindcss.com/)
-[![DevOps - Docker Compose](https://img.shields.io/badge/DevOps-Docker_Compose-2496ED.svg)](https://www.docker.com/)
+# 🏪 BarrioStock
+### Tecnología útil para el almacén de tu barrio
 
-> Solución web para apoyar la gestión diaria de almacenes y minimarkets de barrio en Chile, con punto de venta, control de inventario por vencimiento y gestión digital de fiados.
+**Gestiona ventas, inventario y productos próximos a vencer desde una sola plataforma.**
 
-## 📚 Contenido
+[![Demo en Railway](https://img.shields.io/badge/Demo-Railway-8A2BE2?logo=railway&logoColor=white)](https://barriostock.up.railway.app/)
+[![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![React](https://img.shields.io/badge/Frontend-React-149ECA?logo=react&logoColor=white)](https://react.dev/)
+[![Oracle](https://img.shields.io/badge/Database-Oracle_23c-F80000?logo=oracle&logoColor=white)](https://www.oracle.com/database/free/)
+[![Docker](https://img.shields.io/badge/Local-Docker_Compose-2496ED?logo=docker&logoColor=white)](https://docs.docker.com/compose/)
 
-- [🏪 BarrioStock – Plataforma Inteligente para Almacenes de Barrio](#-barriostock--plataforma-inteligente-para-almacenes-de-barrio)
-  - [📚 Contenido](#-contenido)
-  - [📝 Descripción del proyecto](#-descripción-del-proyecto)
-  - [💡 Problema, innovación y valor agregado](#-problema-innovación-y-valor-agregado)
-  - [🚀 Características principales](#-características-principales)
-  - [🛠️ Tecnologías y herramientas](#️-tecnologías-y-herramientas)
-  - [👥 Equipo e integrantes](#-equipo-e-integrantes)
-  - [🏛️ Arquitectura del sistema](#️-arquitectura-del-sistema)
-    - [Componentes](#componentes)
-  - [🧰 Requisitos e instalación local](#-requisitos-e-instalación-local)
-    - [Prerrequisitos](#prerrequisitos)
-    - [1. Clonar el repositorio](#1-clonar-el-repositorio)
-    - [2. Levantar la base de datos](#2-levantar-la-base-de-datos)
-    - [3. Instalar e iniciar el backend](#3-instalar-e-iniciar-el-backend)
-    - [4. Instalar e iniciar el frontend](#4-instalar-e-iniciar-el-frontend)
-  - [🔄 Metodología y gestión del proyecto](#-metodología-y-gestión-del-proyecto)
-  - [📜 Licencia y uso académico](#-licencia-y-uso-académico)
+[Abrir demo](https://barriostock.up.railway.app/) · [Ver contrato de API](./API_CONTRACT.md) · [Ir a instalación](#-ejecutar-localmente-con-docker)
+
+</div>
 
 ---
 
-## 📝 Descripción del proyecto
+## 🧭 Contenido
 
-**BarrioStock** es una solución web integral diseñada para modernizar la administración de almacenes y minimarkets de barrio en Chile. El sistema reúne un **Punto de Venta (POS)** optimizado para pantallas táctiles, un motor de descuentos por vencimiento basado en el algoritmo **FEFO (*First Expired, First Out*)**, un **Cuaderno Digital de Fiados** y una **PWA (*Progressive Web App*)** pública para que los vecinos consulten las Ofertas Express del local.
+- [Acerca del proyecto](#-acerca-del-proyecto)
+- [Qué puedes hacer](#-qué-puedes-hacer)
+- [Tecnologías](#-tecnologías)
+- [Arquitectura](#-arquitectura)
+- [Demo desplegada](#-demo-desplegada-en-railway)
+- [Ejecutar localmente con Docker](#-ejecutar-localmente-con-docker)
+- [Desarrollo sin Docker Compose](#-desarrollo-sin-docker-compose-completo)
+- [Pruebas y calidad](#-pruebas-y-calidad)
+- [Equipo y metodología](#-equipo-y-metodología)
+- [Seguridad y datos](#-seguridad-y-datos)
 
-La solución contempla, además, la integración con la **Meta Cloud API de WhatsApp** para enviar recordatorios de cobranza. Para la demostración académica se considera el entorno Sandbox de Meta; el envío de mensajes en producción puede estar sujeto a tarifas de la plataforma.
+## 💡 Acerca del proyecto
 
-## 💡 Problema, innovación y valor agregado
+**BarrioStock** es una plataforma web para almacenes, minimarkets y pequeños comercios de barrio, desarrollada en el contexto de un proyecto Capstone de Ingeniería Informática en Duoc UC.
 
-- **Problema que resuelve:** busca disminuir las pérdidas económicas asociadas a productos vencidos o próximos a vencer y reemplazar el control manual de fiados en libretas físicas, reduciendo errores de registro y seguimiento de las deudas.
-- **Diferenciador:** incorpora la lógica FEFO en el flujo de venta. Al consultar o escanear un producto, el sistema puede identificar el lote disponible con vencimiento más próximo y aplicar la regla de descuento previamente configurada.
-- **Impacto social y sustentable:** promueve la reducción de mermas de alimentos mediante ofertas oportunas y entrega herramientas digitales de gestión a pequeños comercios.
-- **Viabilidad de la integración:** el uso de WhatsApp Sandbox permite demostrar el flujo de notificaciones sin asumir los costos de mensajería de un entorno productivo.
+Su objetivo es ayudar a los negocios a dejar atrás el control disperso en papel y planillas: centraliza las ventas, el inventario por lote y las cuentas de clientes. Su lógica **FEFO** (*First Expired, First Out*) identifica los lotes que vencen primero y puede aplicar descuentos para ayudar a reducir mermas y recuperar ventas.
 
-## 🚀 Características principales
+### El problema y nuestra respuesta
 
-- **🛒 Punto de Venta (POS) táctil:** interfaz para agilizar el registro de productos mediante lector de código de barras o ingreso desde la interfaz.
-- **⚡ Motor FEFO dinámico:** prioriza los lotes según su fecha de vencimiento y contempla descuentos preconfigurados para productos próximos a vencer.
-- **📓 Cuaderno Digital de Fiados:** permite gestionar cuentas corrientes por cliente, consultar saldos, controlar límites de crédito y registrar abonos.
-- **📲 Notificaciones de cobranza por WhatsApp:** integración prevista con Meta Cloud API para enviar recordatorios individuales o masivos mediante el entorno Sandbox.
-- **📱 Catálogo PWA móvil:** vitrina pública para consultar ofertas del almacén y apoyar la reducción de mermas.
+| Desafío del comercio | Respuesta de BarrioStock |
+|---|---|
+| Inventario y vencimientos difíciles de seguir | Control por producto y lote, alertas y selección FEFO |
+| Ventas lentas o registradas manualmente | Punto de venta con búsqueda y lectura de código de barras |
+| Fiados anotados en cuadernos | Cuentas por cliente, límites de crédito, historial y abonos |
+| Ofertas difíciles de difundir | Catálogo público adaptable a móviles e instalable como PWA |
 
-## 🛠️ Tecnologías y herramientas
+## ✨ Qué puedes hacer
 
-| Área | Tecnología / herramienta | Uso en el proyecto |
+- **Vender en el POS:** buscar productos por código de barras o seleccionarlos desde el catálogo de productos frecuentes.
+- **Aplicar FEFO:** consultar lotes disponibles y descuentos por proximidad de vencimiento durante el flujo de venta.
+- **Administrar inventario:** gestionar productos, proveedores y recepciones por lote; importar el catálogo desde CSV o Excel.
+- **Llevar cuentas de clientes:** registrar ventas fiadas, revisar saldos e historial, y anotar abonos.
+- **Publicar ofertas:** compartir un catálogo móvil con ofertas express y acceso mediante QR.
+- **Consultar el negocio:** revisar ventas, ingresos, productos destacados y operaciones recientes.
+- **Enviar recordatorios:** integración opcional de notificaciones de cobranza con Telegram Bot API.
+
+
+## 🧰 Tecnologías
+
+| Área | Tecnologías |
+|---|---|
+| Interfaz web / PWA | JavaScript, React, Vite, Tailwind CSS, Axios |
+| API y reglas de negocio | Python 3.11, FastAPI, Pydantic, Uvicorn |
+| Persistencia | Oracle Database 23c Free, SQL |
+| Contenedores locales | Docker, Docker Compose, Nginx |
+| Despliegue de la demo | Railway |
+| Integración externa | Telegram Bot API (opcional) |
+| Pruebas | Pytest, Vitest, Testing Library |
+| Colaboración | Git, GitHub, Trello |
+
+## 🏗️ Arquitectura
+
+La aplicación separa la experiencia de usuario, la API y la persistencia. El frontend consume endpoints REST en JSON; el backend aplica reglas de negocio y trabaja con Oracle. Las notificaciones de Telegram son una integración externa opcional.
+
+```mermaid
+flowchart LR
+    subgraph Usuarios
+        A[Almacenero / Administrador]
+        C[Cliente del almacén]
+    end
+
+    subgraph Aplicacion["Aplicación web"]
+        UI["Frontend React<br/>POS · Inventario · Fiados"]
+        PWA["Catálogo público<br/>PWA móvil"]
+    end
+
+    subgraph Backend["Servicios de aplicación"]
+        N["Nginx<br/>servir frontend y enrutar /api"]
+        API["API REST<br/>FastAPI"]
+        FEFO["Reglas de negocio<br/>ventas · FEFO · cuentas"]
+    end
+
+    DB[("Oracle Database 23c<br/>productos · lotes · ventas")]
+    TG["Telegram Bot API<br/>(opcional)"]
+
+    A --> UI
+    C --> PWA
+    UI --> N
+    PWA --> N
+    N -->|"/api/v1 · HTTP/JSON"| API
+    API --> FEFO
+    FEFO --> DB
+    API -. "recordatorios opcionales" .-> TG
+```
+
+### Flujo FEFO en una venta
+
+```mermaid
+sequenceDiagram
+    actor Cajero
+    participant POS as POS React
+    participant API as FastAPI
+    participant DB as Oracle
+
+    Cajero->>POS: Escanea o busca un producto
+    POS->>API: Consulta producto y disponibilidad
+    API->>DB: Busca lotes con stock
+    DB-->>API: Lotes ordenados por vencimiento
+    API-->>POS: Producto, lote elegido y precio FEFO
+    Cajero->>POS: Confirma la venta
+    POS->>API: Registra venta
+    API->>DB: Guarda operación y actualiza stock
+    DB-->>API: Confirmación
+    API-->>POS: Resultado de la venta
+```
+
+En local, Docker Compose ejecuta Oracle, FastAPI y Nginx en una red privada de servicios. El navegador entra por el frontend; Nginx entrega la SPA y reenvía las rutas `/api/` al backend. El volumen `oracle_data` conserva la base al detener los contenedores.
+
+## 🚀 Demo desplegada en Railway
+
+La demo pública de BarrioStock está desplegada en **Railway**:
+
+### [barriostock.up.railway.app →](https://barriostock.up.railway.app/)
+
+
+## 🐳 Ejecutar localmente con Docker
+
+### Requisitos
+
+- Git
+- Docker Desktop con Docker Compose habilitado
+
+### 1. Clonar el repositorio y preparar variables
+
+```bash
+git clone https://github.com/MaiteMiranda/BarrioStock-Capstone.git
+cd BarrioStock-Capstone
+```
+
+En **Windows PowerShell**:
+
+```powershell
+Copy-Item .env.example .env
+notepad .env
+```
+
+En **macOS / Linux**:
+
+```bash
+cp .env.example .env
+nano .env
+```
+
+Antes de iniciar, cambia los valores de ejemplo de `SECRET_KEY`, `ORACLE_PASSWORD` y `DB_PASSWORD`. Mantén las credenciales de Oracle y de la aplicación sincronizadas entre las variables del archivo.
+
+### 2. Construir e iniciar los servicios
+
+Desde la carpeta raíz del proyecto:
+
+```bash
+docker compose up --build -d
+```
+
+La primera inicialización de Oracle puede tardar varios minutos. Los scripts `database/01_init.sql` y `database/02_seed.sql` se ejecutan al crear por primera vez el volumen de datos.
+
+### 3. Abrir la aplicación
+
+| Servicio | Dirección local | Uso |
 |---|---|---|
-| Frontend | React 18 | Construcción de las vistas del POS y de la experiencia web para clientes. |
-| Herramienta frontend | Vite | Servidor de desarrollo y construcción de la aplicación React. |
-| Estilos e interfaz | TailwindCSS | Maquetación y estilos de los componentes de la interfaz. |
-| Lenguaje backend | Python 3.11 | Implementación de la lógica del servidor. |
-| Backend | FastAPI | Construcción de la API REST. |
-| Base de datos | Oracle Database 23c Free | Persistencia relacional; modelo de datos normalizado en tercera forma normal (3FN). |
-| Contenedores | Docker y Docker Compose | Estandarización del entorno de desarrollo y ejecución de Oracle. |
+| Aplicación web | [http://localhost:5173](http://localhost:5173) | POS, panel y catálogo PWA |
+| Documentación de API | [http://localhost:8000/docs](http://localhost:8000/docs) | Swagger / OpenAPI |
+| Salud de API | [http://localhost:8000/health](http://localhost:8000/health) | Estado del backend y conexión a DB |
+| Oracle | `localhost:1522` | Puerto local de desarrollo |
 
 
-## 👥 Equipo e integrantes
-
-| Integrante | Rol / área principal | Responsabilidades |
-|---|---|---|
-| **Maite Miranda** | UI/UX y Frontend | Planificación visual, diseño de mockups en Figma y desarrollo de las vistas React del POS. |
-| **Karen Fernández** | Requerimientos, Base de Datos y Backend | Levantamiento de requerimientos, diseño e implementación del modelo de datos Oracle 23c y desarrollo del Backend REST con Python y FastAPI. |
-| **Maite Miranda y Karen Fernández** | Pruebas y calidad | Diseño del plan de pruebas QA y preparación de pruebas de integración sobre los endpoints mediante Postman Collections. |
-
-## 🏛️ Arquitectura del sistema
-
-BarrioStock se organiza como un **monorepo desacoplado** con separación entre frontend, backend y persistencia de datos. El backend expone servicios REST que son consumidos por el POS y la PWA. La lógica de negocio , incluido el procesamiento FEFO, se concentra en los servicios del backend, mientras que los repositorios gestionan el acceso a Oracle.
-
-```text
-[ Cliente vecino (PWA móvil) ]       [ Cajero / almacenero (React POS) ]
-                │                                  │
-                └────────────────┬─────────────────┘
-                                 │ HTTP / JSON REST
-                                 ▼
-                 ┌───────────────────────────────┐
-                 │       API REST FastAPI       │
-                 │                               │
-                 │  Routers | Schemas | Services │
-                 │           | Repositories       │
-                 └──────────────┬─────────┬──────┘
-                                │         │
-                     SQL        │         │ HTTPS
-                                ▼         ▼
-                 ┌──────────────────┐  ┌────────────────────┐
-                 │ Oracle Database  │  │ Meta Cloud API     │
-                 │ 23c Free         │  │ WhatsApp Sandbox   │
-                 │ Modelo relacional│  └────────────────────┘
-                 │ 3FN              │
-                 └──────────────────┘
-```
-
-### Componentes
-
-- **Frontend – React 18, Vite y TailwindCSS:** aplicación SPA para el POS y experiencia PWA para los clientes del almacén.
-- **Backend – Python 3.11 y FastAPI:** API REST que contiene la lógica de negocio, las reglas del motor FEFO y validaciones de datos mediante Pydantic.
-- **Base de datos – Oracle Database 23c Free:** motor relacional ejecutado en Docker. En la Fase 2 se reporta un modelo normalizado en 3FN de **8 tablas** y el índice `idx_fefo_optimo` para apoyar las consultas del motor FEFO.
-- **Integración externa – Meta Cloud API:** comunicación HTTPS con WhatsApp, utilizando Sandbox para las pruebas y demostración académica.
-- **Contrato de API:** `API_CONTRACT.md` define las estructuras de solicitudes y respuestas JSON de **8 endpoints críticos**, permitiendo el trabajo paralelo entre frontend y backend mediante el enfoque API-First.
-
-
-## 🧰 Requisitos e instalación local
-
-### Prerrequisitos
-
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/) instalado y en ejecución.
-- [Node.js](https://nodejs.org/) v18 o superior y npm.
-- [Python](https://www.python.org/) 3.11 o superior.
-- Git para clonar el repositorio.
-
-### 1. Clonar el repositorio
-
-Reemplaza la URL de ejemplo por la dirección real del repositorio de GitHub:
+### Comandos útiles
 
 ```bash
-git clone https://github.com/tu-usuario/barriostock-capstone.git
-cd barriostock-capstone
+# Estado de servicios y health checks
+docker compose ps
+
+# Seguir los logs de todos los servicios
+docker compose logs -f
+
+# Ver logs de un servicio específico
+docker compose logs -f backend
+
+# Reconstruir e iniciar después de cambios
+docker compose up --build -d
+
+# Detener servicios y conservar los datos
+docker compose down
 ```
 
-### 2. Levantar la base de datos
+> ⚠️ `docker compose down -v` elimina también el volumen `oracle_data` y, con él, los datos locales de la base. Úsalo solo si quieres reinicializarla desde cero.
 
-Desde la raíz del proyecto, ejecuta:
+### Variables de entorno
+
+Consulta [.env.example](./.env.example). Las principales variables son:
+
+| Variable | Propósito |
+|---|---|
+| `SECRET_KEY` | Clave de aplicación; reemplaza el valor de ejemplo por una segura |
+| `ORACLE_PASSWORD` | Contraseña administrativa de Oracle |
+| `DB_USER`, `DB_PASSWORD`, `DB_SERVICE` | Usuario y conexión de la aplicación a Oracle |
+| `ORACLE_PORT`, `BACKEND_PORT`, `FRONTEND_PORT` | Puertos publicados en el equipo local |
+| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_DEFAULT_CHAT_ID` | Configuración opcional de Telegram |
+
+## 🧑‍💻 Desarrollo sin Docker Compose completo
+
+Esta alternativa ejecuta el frontend y el backend en el equipo, y Oracle en un contenedor. Primero configura el `.env` de la raíz como en la sección anterior y levanta la base:
 
 ```bash
-docker compose up -d
+docker compose up -d oracle-db
 ```
 
-También puede utilizarse `docker-compose up -d`, según la versión de Docker Compose instalada.
+En `backend/.env`, configura las credenciales iguales a las del `.env` raíz y usa `DB_HOST=localhost` y `DB_PORT=1522`.
 
-Los scripts `01_init.sql` y `02_seed.sql` corresponden, respectivamente, a la creación del esquema y a la carga de datos iniciales. Su ejecución automática depende de cómo estén montados y configurados en `docker-compose.yml`.
+**Windows PowerShell:**
 
-### 3. Instalar e iniciar el backend
-
-```bash
-cd Evidencias_de_sistema/Aplicacion/backend
-python -m venv venv
-```
-
-Activar el entorno virtual:
-
-```bash
-# Windows PowerShell
-.\venv\Scripts\Activate.ps1
-
-# Windows CMD
-venv\Scripts\activate.bat
-
-# Linux / macOS
-source venv/bin/activate
-```
-
-Instalar dependencias e iniciar FastAPI:
-
-```bash
+```powershell
+Copy-Item backend\.env.example backend\.env
+Set-Location backend
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 uvicorn app.main:app --reload --port 8000
 ```
 
-La documentación interactiva de la API queda disponible en:
-
-- Swagger UI: `http://localhost:8000/docs`
-- ReDoc: `http://localhost:8000/redoc`
-
-### 4. Instalar e iniciar el frontend
-
-En una segunda terminal:
+**macOS / Linux:**
 
 ```bash
-cd Evidencias_de_sistema/Aplicacion/frontend
-npm install
+cp backend/.env.example backend/.env
+cd backend
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn app.main:app --reload --port 8000
+```
+
+En otra terminal, crea `frontend/.env.local` con `VITE_API_URL=http://localhost:8000/api/v1` y ejecuta:
+
+```bash
+cd frontend
+npm ci
 npm run dev
 ```
 
-La aplicación de desarrollo queda disponible en `http://localhost:5173`.
+Abre la URL que Vite indique en la terminal (por defecto, `http://localhost:5173`). La API permite este origen local mediante su configuración CORS predeterminada.
 
-## 🔄 Metodología y gestión del proyecto
+## ✅ Pruebas y calidad
 
-El proyecto utiliza **metodología ágil Scrum**, con Sprints de dos semanas y trabajo principalmente asíncrono. Para facilitar la colaboración entre integrantes con jornadas laborales completas, se definió anticipadamente el contrato de API mediante el enfoque **API-First Design**. Esto permitió avanzar en paralelo: el frontend comenzó a consumir datos simulados (*mocks*) y el backend desarrolló la lógica de negocio y los servicios REST.
+Ejecuta los comandos desde las carpetas indicadas:
 
-- **Planificación y seguimiento:** historias de usuario, tareas y avance mediante tablero Kanban en Trello.
-- **Versionamiento:** repositorio GitHub con un modelo de ramificación Git Flow simplificado.
-- **Diseño previo:** mockups de interfaz realizados en Figma.
-- **Contrato de integración:** `API_CONTRACT.md`, con estructuras JSON acordadas para el intercambio de datos entre frontend y backend.
+```bash
+# Backend — desde backend/
+python -m pytest
+```
 
-📌 **Tablero Trello:** [BarrioStock – Scrum Board 2026](https://trello.com/b/FCKShWlK/barrio-stock)
+```bash
+# Frontend — desde frontend/
+npm ci
+npm test
+npm run lint
+npm run build
+```
 
-## 📜 Licencia y uso académico
+## 👥 Equipo y metodología
 
-Este proyecto se desarrolla en el marco de la asignatura **Capstone / Taller de Integración** para la obtención del título de Ingeniería Informática en **Duoc UC**. Los derechos intelectuales del trabajo corresponden al equipo desarrollador, de acuerdo con las condiciones académicas aplicables.
+| Integrante | Rol | Aporte principal |
+|---|---|---|
+| **Maite Miranda** | Desarrollo frontend | Interfaz React, POS, PWA, componentes responsivos e integración con la API. |
+| **Karen Fernández** | Desarrollo backend | API FastAPI, lógica FEFO, persistencia Oracle y notificaciones con Telegram. |
+
+El equipo trabaja con **Scrum**, organizando el desarrollo en entregas incrementales y gestionando las tareas en un tablero compartido. **Git y GitHub** se utilizan para el control de versiones y **Trello** para dar seguimiento al trabajo.
+
+📌 [Tablero Scrum de BarrioStock en Trello](https://trello.com/b/FCKShWlK/barrio-stock)
+
+
+<div align="center">
+
+Desarrollado como proyecto Capstone de Ingeniería Informática · Duoc UC
+
+</div>

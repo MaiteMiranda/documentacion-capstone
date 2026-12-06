@@ -228,10 +228,88 @@ flowchart TB
 # 6. Modelo entidad-relación
 
 ```mermaid
+---
+title: "BarrioStock - Modelo entidad-relacion"
+config:
+  layout: elk
+  theme: default
+---
 erDiagram
+    USUARIOS {
+        number id PK
+        string rut UK
+        string rol
+    }
+
+    CLIENTES {
+        number id PK
+        string rut UK
+        number limite_credito
+        number saldo_deuda
+    }
+
+    PRODUCTOS {
+        number id PK
+        string codigo_barras UK
+        number precio_base
+    }
+
+    LOTES {
+        number id PK
+        number producto_id FK
+        date fecha_vencimiento
+        number cantidad_actual
+    }
+
+    PROVEEDORES {
+        number id PK
+        string nombre UK
+        boolean activo
+    }
+
+    MOVIMIENTOS_INVENTARIO {
+        number id PK
+        number producto_id FK
+        number lote_id FK
+        number usuario_id FK
+        string tipo_movimiento
+        number cantidad
+    }
+
+    VENTAS {
+        number id PK
+        number usuario_id FK
+        number cliente_id FK
+        string tipo_pago
+        number total_neto
+    }
+
+    DETALLE_VENTAS {
+        number id PK
+        number venta_id FK
+        number producto_id FK
+        number lote_id FK
+        number cantidad
+        number subtotal
+    }
+
+    ABONOS_FIADO {
+        number id PK
+        number cliente_id FK
+        number monto_abonado
+    }
+
+    NOTIFICACIONES_TELEGRAM {
+        number cliente_id FK
+        string chat_id_destino
+        string mensaje
+        string estado
+        datetime fecha_envio
+    }
+
     USUARIOS ||--o{ VENTAS : registra
     USUARIOS ||--o{ MOVIMIENTOS_INVENTARIO : autoriza
-    CLIENTES ||--o{ VENTAS : realiza
+    CLIENTES o|--o{ VENTAS : realiza
     CLIENTES ||--o{ ABONOS_FIADO : registra
     CLIENTES ||--o{ NOTIFICACIONES_TELEGRAM : recibe
     PRODUCTOS ||--o{ LOTES : contiene
@@ -239,8 +317,10 @@ erDiagram
     PRODUCTOS ||--o{ DETALLE_VENTAS : contiene
     VENTAS ||--|{ DETALLE_VENTAS : incluye
     PRODUCTOS ||--o{ MOVIMIENTOS_INVENTARIO : modifica
-    LOTES ||--o{ MOVIMIENTOS_INVENTARIO : identifica
-    PROVEEDORES ||--o{ MOVIMIENTOS_INVENTARIO : suministra
+    LOTES o|--o{ MOVIMIENTOS_INVENTARIO : identifica
+
+    %% Notificaciones representa el flujo Telegram; los envíos no se persisten actualmente.
+    %% PROVEEDORES no tiene proveedor_id/FK en el esquema SQL actual.
 ```
 
 
@@ -682,80 +762,7 @@ sequenceDiagram
 
 ---
 
-# 15. Requisitos no funcionales
-
-## Seguridad
-
-- Contraseñas mediante PBKDF2.
-- Tokens Bearer.
-- RUT validado con dígito verificador.
-- Consultas Oracle con parámetros.
-- Rutas administrativas protegidas por rol.
-- CORS limitado al dominio autorizado.
-- Variables sensibles fuera del repositorio.
-- Mensajes de error sin detalles internos.
-
-## Rendimiento
-
-- Índice optimizado para FEFO.
-- Consultas específicas por código de barras.
-- Archivos PWA precacheados.
-- Build de frontend optimizado.
-- API REST ligera.
-
-## Usabilidad
-
-- Diseño responsive.
-- Menús adaptados a celular.
-- Mensajes en español.
-- Formularios con validaciones visibles.
-- Modales de confirmación.
-- Navegación simple.
-
-## Disponibilidad
-
-- Docker Compose.
-- Health checks.
-- Contenedor backend independiente.
-- Fallback mock en ausencia de Oracle.
-- Manejo de errores HTTP.
-
-## Portabilidad
-
-- Docker.
-- `.env.example`.
-- Scripts SQL independientes.
-- Frontend configurable mediante `VITE_API_URL`.
-- Backend configurable mediante variables.
-
-## Escalabilidad
-
-- Frontend separado del backend.
-- Servicios REST.
-- Repositorio único de acceso a datos.
-- Servicios independientes en Railway.
-- Posibilidad de incorporar caché y balanceador.
-
-## Mantenibilidad
-
-- Separación por módulos.
-- Validaciones Pydantic.
-- Servicios de negocio independientes.
-- Pruebas unitarias.
-- Pruebas de integración.
-- Contrato API documentado.
-
-## Interoperabilidad
-
-- JSON sobre HTTPS.
-- Axios para comunicación.
-- Telegram Bot API.
-- Oracle mediante oracledb.
-- Nginx para archivos estáticos.
-
----
-
-# 16. Docker
+# 15. Docker
 
 ## Docker Compose
 
@@ -846,94 +853,5 @@ docker compose up -d --build
 ```powershell
 docker compose down
 ```
-
----
-
-# 17. Pruebas
-
-## Backend
-
-- Pruebas FEFO.
-- Pruebas de autenticación.
-- Pruebas de permisos.
-- Pruebas de inventario.
-- Pruebas CSV.
-- Pruebas `.xlsx`.
-- Pruebas de fiados.
-- Pruebas de ventas.
-- Pruebas de Telegram.
-- Pruebas de seguridad.
-
-Resultado confirmado:
-
-```text
-77 pruebas backend aprobadas
-```
-
-## Frontend
-
-- Validación RUT.
-- Login.
-- Header responsive.
-- Modales.
-- Clientes.
-- Abonos.
-- Navegación por roles.
-
-Resultado confirmado:
-
-```text
-41 pruebas frontend aprobadas
-```
-
-## Construcción
-
-```text
-Build de producción aprobado
-Lint aprobado
-PWA generada
-```
-
----
-
-# 18. Innovación
-
-## Problema resuelto
-
-BarrioStock reduce pérdidas por vencimiento y desorganización de ventas fiadas.
-
-## Diferenciación
-
-- FEFO integrado al POS.
-- Inventario por lotes.
-- Fiado digital.
-- PWA pública.
-- Telegram.
-- Docker.
-- Oracle.
-- Validaciones en español.
-
-## Valor agregado
-
-### Económico
-
-- Reduce merma.
-- Mejora rotación.
-- Controla deuda.
-- Evita errores manuales.
-
-### Social
-
-- Reduce desperdicio.
-- Facilita el acceso a ofertas.
-- Moderniza almacenes pequeños.
-
-### Técnico
-
-- Arquitectura modular.
-- Persistencia relacional.
-- API REST.
-- Pruebas automatizadas.
-- Contenedores reproducibles.
 
 ---

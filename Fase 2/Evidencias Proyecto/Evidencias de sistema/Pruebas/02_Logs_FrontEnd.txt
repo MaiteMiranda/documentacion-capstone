@@ -1,0 +1,60 @@
+> frontend@0.0.0 test
+> vitest run --reporter=verbose
+
+
+ RUN  v5.1.1 D:/CAPSTONE-PORTF/BarrioStock-Capstone/frontend
+
+ ✓ src/test/inventoryImportMessage.test.js > resumen de importación de inventario > explica un código de barras duplicado sin mostrar detalles técnicos 3ms
+ ✓ src/test/inventoryImportMessage.test.js > resumen de importación de inventario > resume productos importados y duplicados en lenguaje claro 0ms
+ ✓ src/test/inventoryImportMessage.test.js > resumen de importación de inventario > usa el singular cuando se importa un solo producto 0ms
+ ✓ src/test/inventoryImportMessage.test.js > resumen de importación de inventario > ofrece una instrucción sencilla para otros errores de fila 0ms
+ ✓ src/test/inventoryImportMessage.test.js > resumen de importación de inventario > informa si el archivo no contiene productos 0ms
+ ✓ src/test/rutValidation.test.js > validación de RUT > valida el RUT 12.345.678-5 3ms
+ ✓ src/test/rutValidation.test.js > validación de RUT > valida el RUT 123456785 0ms
+ ✓ src/test/rutValidation.test.js > validación de RUT > valida el RUT 18.698.365-3 0ms
+ ✓ src/test/rutValidation.test.js > validación de RUT > valida el RUT 20.000.000-5 0ms
+ ✓ src/test/rutValidation.test.js > validación de RUT > valida el RUT 15.000.000-9 0ms
+ ✓ src/test/rutValidation.test.js > validación de RUT > rechaza el RUT inválido  0ms
+ ✓ src/test/rutValidation.test.js > validación de RUT > rechaza el RUT inválido 12.345.678-0 0ms
+ ✓ src/test/rutValidation.test.js > validación de RUT > rechaza el RUT inválido 111111112 0ms
+ ✓ src/test/rutValidation.test.js > validación de RUT > rechaza el RUT inválido 20.000.000-k 1ms
+ ✓ src/test/rutValidation.test.js > validación de RUT > rechaza el RUT inválido abcdefghi 0ms
+ ✓ src/test/rutValidation.test.js > validación de RUT > rechaza el RUT inválido 123 0ms
+ ✓ src/test/rutValidation.test.js > validación de RUT > rechaza el RUT inválido 12.345.678-K 0ms
+ ✓ src/test/rutValidation.test.js > validación de RUT > limpia puntos, guion y espacios 0ms
+ ✓ src/test/rutValidation.test.js > validación de RUT > convierte la letra final a mayúscula 0ms
+ ✓ src/test/clientValidation.test.js > validación de clientes > rechaza nombre vacío 3ms
+ ✓ src/test/clientValidation.test.js > validación de clientes > rechaza nombre demasiado corto 1ms
+ ✓ src/test/clientValidation.test.js > validación de clientes > rechaza nombre con números 0ms
+ ✓ src/test/clientValidation.test.js > validación de clientes > acepta nombres con acentos 1ms
+ ✓ src/test/clientValidation.test.js > validación de clientes > rechaza RUT vacío 0ms
+ ✓ src/test/clientValidation.test.js > validación de clientes > rechaza RUT con dígito verificador incorrecto 0ms
+ ✓ src/test/clientValidation.test.js > validación de clientes > acepta RUT válido 0ms
+ ✓ src/test/clientValidation.test.js > validación de clientes > rechaza teléfono corto 0ms
+ ✓ src/test/clientValidation.test.js > validación de clientes > acepta teléfono y Chat ID como campos separados 1ms
+ ✓ src/test/clientValidation.test.js > validación de clientes > permite dejar el Chat ID sin configurar y rechaza teléfonos como identificador 1ms
+ ✓ src/test/clientValidation.test.js > validación de clientes > rechaza límite negativo 0ms
+ ✓ src/test/clientValidation.test.js > validación de clientes > rechaza límite vacío 0ms
+ ✓ src/test/clientValidation.test.js > validación de clientes > devuelve todos los errores del formulario 1ms
+ ✓ src/test/api.test.js > API client > does not force JSON content type when uploading FormData 8ms
+ ✓ src/test/LoginPage.test.jsx > LoginPage > muestra el formulario de inicio de sesión 154ms
+ ✓ src/test/Modals.test.jsx > NuevoClienteModal > valida el formulario vacío 189ms
+ ✓ src/test/Header.test.jsx > Header > muestra la navegación principal junto al logo 187ms
+ ✓ src/test/Header.test.jsx > Header > cambia la pestaña activa al hacer clic 73ms
+ ✓ src/test/Header.test.jsx > Header > no muestra Inventario a un usuario almacenero 25ms
+ ✓ src/test/Header.test.jsx > Header > abre el menú de usuario y permite cerrar sesión 114ms
+ ✓ src/test/LoginPage.test.jsx > LoginPage > rechaza un RUT inválido antes de llamar al login 710ms
+ ✓ src/test/Modals.test.jsx > NuevoClienteModal > rechaza un RUT inválido 757ms
+ ✓ src/test/Modals.test.jsx > AbonoModal > rechaza un abono de cero 108ms
+ ✓ src/test/LoginPage.test.jsx > LoginPage > solicita la contraseña 327ms
+ ✓ src/test/Modals.test.jsx > AbonoModal > envía un abono válido 142ms
+ ✓ src/test/Modals.test.jsx > AbonoModal > muestra el nuevo saldo calculado 111ms
+ ✓ src/test/Modals.test.jsx > ConfirmModal > ejecuta la confirmación 61ms
+ ✓ src/test/Modals.test.jsx > ConfirmModal > permite cancelar 48ms
+ ✓ src/test/LoginPage.test.jsx > LoginPage > envía las credenciales válidas 642ms
+ ✓ src/test/LoginPage.test.jsx > LoginPage > muestra el error devuelto por el backend 534ms
+
+ Test Files  7 passed (7)
+      Tests  49 passed (49)
+   Start at  15:00:26
+   Duration  5.57s (environment 66%, tests 17%, setup 11%, import 5%, worker 1%, transform 1%)
